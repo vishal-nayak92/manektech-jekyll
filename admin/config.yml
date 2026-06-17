@@ -1,0 +1,315 @@
+# For running DecapCMS locally with localhost
+# Run `npx decap-server` to start and backend config below.
+local_backend: true
+backend:
+  name: git-gateway
+# For running DecapCMS online on Vercel uncomment config below
+# and comment out config above
+#backend:
+#  name: github
+#  repo: Fuelweb/REPONAMEHERE #content is getting uploaded before this is changed.
+#  branch: main # Branch to update (optional; defaults to master)
+#  base_url: https://protected-plains-93496.herokuapp.com
+#  squash_merges: true
+media_folder: 'assets/images'
+logo_url: https://www.fuelwebmarketing.com/assets/images/fuelweb-nobg.png
+collections:
+  - name: 'pages'
+    label: 'Pages'
+    folder: '_pages'
+    create: true
+    editor:
+      preview: false
+    view_filters:
+      - { label: 'Drafts', field: 'draft', pattern: true }
+    summary: "{{title}}"
+    fields:
+      - { label: 'Title (used for default url and netlify display)', name: 'title', widget: 'string' } 
+      - { label: 'Draft: while on the page will not be published', name: 'draft', widget: 'boolean', default: false, required: false}
+      - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'page' }
+      - { label: 'SEO Title Tag', name: 'titletag', widget: 'string' } 
+      - { label: 'SEO Description', name: 'description', widget: 'text' }
+      - { label: 'Permalink (optional: link is named automatically from the title field)', name: 'permalink', widget: 'string', required: false  }
+      - label: 'Titlebar'
+        name: 'titlebar'
+        widget: 'object'
+        fields:
+          - { label: 'Headline', name: 'headline', widget: 'markdown' }
+          - { label: 'Paragraph Text', name: 'text', widget: 'text', default: '' }
+
+      # - { label: 'Titlebar Image', name: 'titlebarImage', widget: 'image', required: false}
+      # - { label: 'Titlebar Image Alt', name: 'titlebarImageAlt', widget: 'string', required: false}
+      # - { label: 'Titlebar Image Mobile', name: 'titlebarImage-m', widget: 'image', required: false}
+      # - { label: 'Body Class', name: 'bodyClass', widget: 'string', default: '' }
+      - { label: 'Body', name: 'body', widget: 'markdown', hint: 'Add `{: target="_blank" rel="noopener"}` after every external URL' }
+      - { label: 'Sitemap', name: 'sitemap', widget: 'boolean', default: true, required: false }
+      - { label: 'JSON Schema Markup', name: 'schema', widget: 'text', required: false }
+
+  - name: "uniquelayouts"
+    label: "Unique Layouts"
+    editor:
+      preview: false
+    view_filters:
+      - { label: 'Drafts', field: 'draft', pattern: true }
+    files:
+      - label: 'Homepage'
+        name: 'homepage'
+        file: '_pageshtml/index.md'
+        fields: 
+          - { label: 'Title (used for default url and netlify display)', name: 'title', widget: 'string' } 
+          - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'homepage' }
+          - { label: 'SEO Title Tag', name: 'titletag', widget: 'string' } 
+          - { label: 'SEO Description', name: 'description', widget: 'text' }
+          - { label: 'H1 Headline', name: 'h1Headline', widget: 'text' }
+          - { label: 'Body', name: 'body', widget: 'text' }
+          - { label: 'JSON Schema Markup', name: 'schema', widget: 'text', required: false }
+      - label: 'Contact Page'
+        name: 'contactpage'
+        file: '_pageshtml/contact.md'
+        fields: 
+          - { label: 'Title (used for default url and netlify display)', name: 'title', widget: 'string' } 
+          - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'page-full' }
+          - { label: 'SEO Title Tag', name: 'titletag', widget: 'string' } 
+          - { label: 'SEO Description', name: 'description', widget: 'text' }
+          - { label: 'Permalink (optional: link is named automatically from the title field)', name: 'permalink', widget: 'string', required: false  }
+          - label: 'Titlebar'
+            name: 'titlebar'
+            widget: 'object'
+            fields:
+              - { label: 'H1 Headline * H1 Here *', name: 'h1Headline', widget: 'string' }
+              - { label: 'Paragraph Text', name: 'text', widget: 'text', default: '' }
+          - { label: 'Body', name: 'body', widget: 'hidden' }
+          - { label: 'Sitemap', name: 'sitemap', widget: 'boolean', default: true, required: false }
+          - { label: 'JSON Schema Markup', name: 'schema', widget: 'text', required: false }
+      - label: 'Blog Landing Page'
+        name: 'blogpage'
+        file: '_pageshtml/blog.md'
+        fields: 
+          - { label: 'Title (used for default url and netlify display)', name: 'title', widget: 'string' } 
+          - { label: 'SEO Title Tag', name: 'titletag', widget: 'string' } 
+          - { label: 'SEO Description', name: 'description', widget: 'text' }
+          - { label: 'Permalink (optional: link is named automatically from the title field)', name: 'permalink', widget: 'string', required: false  }
+          - label: 'Titlebar'
+            name: 'titlebar'
+            widget: 'object'
+            fields:
+              - { label: 'H1 Headline * H1 Here *', name: 'h1Headline', widget: 'string' }
+              - { label: 'Paragraph Text', name: 'text', widget: 'text', default: '' }
+          - { label: 'Body', name: 'body', widget: 'hidden' }
+          - { label: 'Sitemap', name: 'sitemap', widget: 'boolean', default: true, required: false }
+          - { label: 'JSON Schema Markup', name: 'schema', widget: 'text', required: false }
+
+      # - label: 'Testimonials Page'
+      #   name: 'testimonials'
+      #   file: '_pageshtml/testimonials.md'
+      #   fields: 
+      #     - { label: 'Title (used for default url and netlify display)', name: 'title', widget: 'string' } 
+      #     - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'page-full' }
+      #     - { label: 'SEO Title Tag', name: 'titletag', widget: 'string' } 
+      #     - { label: 'SEO Description', name: 'description', widget: 'text' }
+      #     - { label: 'Permalink (optional: link is named automatically from the title field)', name: 'permalink', widget: 'string', required: false  }
+            # - label: 'Titlebar'
+            #   name: 'titlebar'
+            #   widget: 'object'
+            #   fields:
+            #     - { label: 'H1 Headline * H1 Here *', name: 'h1Headline', widget: 'string' }
+            #     - { label: 'Paragraph Text', name: 'text', widget: 'text', default: '' }
+            # - label: 'Testimonials'
+      #       name: 'testimonials'
+      #       widget: 'list'
+      #       fields:
+      #           - {label: 'Quote', name: 'quote', widget: 'text' }
+      #           - {label: 'Name', name: 'name', widget: 'string' }
+      #     - { label: 'Body Class', name: 'bodyClass', widget: 'string', default: '' }
+      #     - { label: 'Body', name: 'body', widget: 'markdown' }
+      #     - { label: 'JSON Schema Markup', name: 'schema', widget: 'text', required: false }  
+      #     - { label: 'Sitemap', name: 'sitemap', widget: 'boolean', default: true, required: false }
+
+
+  # - name: 'staff'
+  #   label: 'Staff'
+  #   folder: '_staff'
+  #   create: true
+  #   editor:
+  #     preview: false
+  #   summary: "{{title}}"
+  #   fields:
+  #     - { label: 'Title (used for default url and netlify display)', name: 'title', widget: 'string' } 
+  #     - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'page-full' }
+  #     - { label: 'Permalink (optional: link is named automatically from the title field)', name: 'permalink', widget: 'string', required: false  }
+  #     - { label: 'SEO Title Tag', name: 'titletag', widget: 'string' } 
+  #     - { label: 'SEO Description', name: 'description', widget: 'text' }
+        # - label: 'Titlebar'
+        #   name: 'titlebar'
+        #   widget: 'object'
+        #   fields:
+        #     - { label: 'Headline', name: 'headline', widget: 'string' }
+        #     - { label: 'Text', name: 'text', widget: 'text', default: '' }
+        # - label: 'Name and Image'
+        #   name: 'att'
+        #   widget: 'object'
+        #   fields:
+        #     - { label: "Name", name: "name", widget: "string" }
+        #     - { label: "Image", name: "image", widget: "image" }
+        #     - { label: "Image Alt", name: "imageAlt", widget: "string" }
+  #     - { label: 'Position in Row', name: 'pageposition', widget: 'number', value_type: "int"}
+  #     - { label: 'Body Class', name: 'bodyClass', widget: 'string', default: '' }
+  #     - { label: 'Body', name: 'body', widget: 'markdown' }
+  #     - { label: 'Sitemap', name: 'sitemap', widget: 'boolean', default: true, required: false }
+  #     - { label: 'JSON Schema Markup', name: 'schema', widget: 'text', required: false }
+
+      
+  - name: 'blog'
+    label: 'Blog'
+    folder: '_blogposts'
+    create: true
+    editor:
+      preview: false
+    view_filters:
+      - { label: 'Drafts', field: 'draft', pattern: true }
+    view_groups:
+      - { label: 'Year', field: 'date', pattern: '\d{4}' }
+      - { label: 'Categories', field: 'categories' }
+    summary: "{{date}} - {{title}}"
+    fields:
+      - { label: 'H1 and page Title (used for SEO and URL)', name: 'title', widget: 'string' }
+      - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'post' }
+      - { label: 'Draft: while on the page will not be published', name: 'draft', widget: 'boolean', default: false, required: false}
+      - { label: 'Publish Date', name: 'date', widget: 'datetime', format: 'YYYY-MM-DD', time_format: false }
+      - { label: 'SEO Title Tag', name: 'titletag', widget: 'string' }
+      - { label: 'SEO Description', name: 'description', widget: 'text' }
+      - label: 'Categories'
+        name: 'categories'
+        widget: 'select'
+        multiple: true
+        options:
+          - label: 'Cat 1'
+            value: 'Cat 1'
+          - label: 'Cat 2'
+            value: 'Cat 2'
+          - label: 'Cat 3'
+            value: 'Cat 3'
+        ## if they want an author and to have it populated from a team member  
+        # - { label: 'Author', name: 'author', widget: 'relation', collection: 'team', display_fields: [title], search_fields: [title], value_field: 'title' }
+        # Options for Featured Images
+        # - { label: 'Featured Image', name: 'featuredImage', widget: 'image' }
+        # - { label: 'Featured Image Alt Tag', name: 'imageAltTag', widget: 'string'}
+      - { label: 'Permalink (optional: link is named automatically from the title field)', name: 'permalink', widget: 'string', required: false  }
+      - { label: 'Body * No H1 Here *', name: 'body', widget: 'markdown' }
+      - { label: 'Sitemap', name: 'sitemap', widget: 'boolean', default: true, required: true }
+      - { label: 'JSON Schema Markup', name: 'schema', widget: 'text', required: false }
+  - name: 'config'
+    label: 'Config Nav Menus'
+    editor:
+      preview: false
+    view_filters:
+      - { label: 'Drafts', field: 'draft', pattern: true }
+    files:
+      - label: 'Side Navigation'
+        name: 'sidenav'
+        file: '_data/sidebar-menu.yml'
+        fields:
+          - label: 'Menu Items'
+            name: 'sidebarmenu' 
+            widget: 'list'
+            fields:
+              - { label: Name, name: pagename, widget: string }
+              - { label: Link, name: url, widget: string, required: false }
+              - label: 'Drop Down Items'
+                name: 'submenu'
+                widget: 'list'
+                required: false
+                fields:
+                    - {label: 'Name', name: 'pagename', widget: string }
+                    - {label: 'Link', name: 'url', widget: string }
+                    - label: 'Drop Down Items'
+                      name: 'submenu'
+                      widget: 'list'
+                      required: false
+                      fields:
+                          - {label: 'Name', name: 'pagename', widget: string }
+                          - {label: 'Link', name: 'url', widget: string }
+      - label: 'Desktop Menu'
+        name: 'desktopmenu'
+        file: '_data/desktop-menu.yml'
+        fields:
+          - label: 'Menu Items'
+            name: 'desktopmenu' 
+            widget: 'list'
+            fields:
+              - { label: Name, name: pagename, widget: string }
+              - { label: Link, name: url, widget: string, required: false }
+              - label: 'Drop Down Items'
+                name: 'submenu'
+                widget: 'list'
+                required: false
+                fields:
+                    - {label: 'Name', name: 'pagename', widget: string }
+                    - {label: 'Link', name: 'url', widget: string }
+                    - label: 'Drop Down Items'
+                      name: 'slideout'
+                      widget: 'list'
+                      required: false
+                      fields:
+                          - {label: 'Name', name: 'pagename', widget: string }
+                          - {label: 'Link', name: 'url', widget: string }
+      - label: 'Mobile Menu'
+        name: 'mobilemenu'
+        file: '_data/mobile-menu.yml'
+        fields:
+          - label: 'Menu Items'
+            name: 'mobilemenu' 
+            widget: 'list'
+            fields:
+              - { label: Name, name: pagename, widget: string }
+              - { label: Link, name: url, widget: string, required: false }
+              - label: 'Drop Down Items'
+                name: 'submenu'
+                widget: 'list'
+                required: false
+                fields:
+                    - {label: 'Name', name: 'pagename', widget: string }
+                    - {label: 'Link', name: 'url', widget: string }
+                    - label: 'Drop Down Items'
+                      name: 'submenu'
+                      widget: 'list'
+                      required: false
+                      fields:
+                          - {label: 'Name', name: 'pagename', widget: string }
+                          - {label: 'Link', name: 'url', widget: string }
+                          - label: 'Drop Down Items'
+                            name: 'submenu'
+                            widget: 'list'
+                            required: false
+                            fields:
+                                - {label: 'Name', name: 'pagename', widget: string }
+                                - {label: 'Link', name: 'url', widget: string }
+
+  - name: "seosettings"
+    label: "SEO Settings"
+    editor:
+      preview: false
+    view_filters:
+      - { label: 'Drafts', field: 'draft', pattern: true }
+    files:
+      - label: 'Header Schemas'
+        name: 'headerschema'
+        file: '_includes/header-sitewide-schema.html'
+        fields: 
+          - label: 'Schemas'
+            name: 'body'
+            widget: 'text'
+      - label: 'Google Analytics'
+        name: 'googleanalytics'
+        file: '_includes/google-analytics.html'
+        fields: 
+          - label: 'Analytics Code'
+            name: 'body'
+            widget: 'text'
+      - label: 'Additional Scripts'
+        name: 'additionalscripts'
+        file: '_includes/additional-scripts.html'
+        fields: 
+          - label: 'Additional Scripts'
+            name: 'body'
+            widget: 'text'

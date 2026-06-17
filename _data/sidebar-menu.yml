@@ -1,0 +1,10 @@
+sidebarmenu:
+
+  - pagename: About
+    url: /about/ 
+    submenu:
+      - pagename: Example
+        url: /exampleurl/
+
+  - pagename: Example2
+    url: /exampleurl/ 

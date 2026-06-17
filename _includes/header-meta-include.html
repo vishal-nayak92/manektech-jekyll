@@ -1,0 +1,35 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#">
+<link rel="icon" href="/assets/images/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="format-detection" content="telephone=no">
+
+<title>{{ page.titletag | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="manifest" href="/manifest.json">
+
+{% unless jekyll.environment == "staging" or jekyll.environment == "preview" %}
+  {% if page.robots != null %}
+    <meta name="robots" content="{{ page.robots }}">
+  {% else %}
+    <meta name="robots" content="index, follow">
+  {% endif %}
+{% else %}
+  <meta name="robots" content="noindex,nofollow">
+{% endunless %}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ page.titletag | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:image" content="{{ site.url }}/assets/images/social-share.jpg">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="{{ site.url }}{{ page.url }}">
+<meta property="twitter:title" content="{{ page.titletag | escape }}">
+<meta property="twitter:description" content="{{ page.description | escape }}">
+<meta property="twitter:image" content="{{ site.url }}/assets/images/social-share.jpg">

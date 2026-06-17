@@ -1,0 +1,10 @@
+---
+layout: postbase
+---
+
+
+{% for post in site.blogposts reversed %}
+	{% include blog-post.html %}
+{% endfor %}
+
+{% include show-more-posts.html %}

@@ -1,0 +1,58 @@
+require 'jekyll'  # Load Jekyll before checking the environment
+require 'nokogiri'
+require 'open-uri'
+require 'json'
+
+if Jekyll.env == 'production'
+  module Jekyll
+    class XMLToJSONGenerator < Generator
+      safe true
+
+      def generate(site)
+        xml_sources = site.config['xml_to_json']
+
+        xml_sources.each do |source|
+          xml_url = source['url']
+          output_filename = source['output']  # Get the output filename from the config
+
+          # Fetch and parse the XML data
+          xml_data = Nokogiri::XML(URI.open(xml_url))
+
+          # Convert the entire XML to a recursive hash
+          json_data = xml_to_hash(xml_data.root)
+
+          # Store the JSON data in site.data using the dynamic output_filename
+          site.data[output_filename] = json_data
+
+          # Debugging output: Log the data to check if it's correctly stored
+          Jekyll.logger.info "Stored data under site.data['#{output_filename}']"
+        end
+      end
+
+      private
+
+      # Recursively converts an XML node and its children to a hash
+      def xml_to_hash(node)
+        result = {}
+
+        # Add element's attributes
+        node.attributes.each do |name, attr|
+          result[name] = attr.value
+        end
+
+        # Add child elements recursively
+        node.element_children.each do |child|
+          result[child.name] ||= []
+          result[child.name] << xml_to_hash(child)
+        end
+
+        # Add element's text content (if it exists)
+        result['text'] = node.text.strip unless node.text.strip.empty?
+
+        result
+      end
+    end
+  end
+else
+  Jekyll.logger.info "Skipping plugin in non-production environment."
+end

@@ -1,0 +1,24 @@
+---
+title: Categories
+layout: postbase
+sitemap: false
+titletag: Categories
+description: Blog category
+is_category: true
+robots: noindex, follow
+---
+
+{% assign category = page.title %}
+
+<section class="small-intro">
+  <div class="container">
+    <h1 style="text-transform: capitalize;">
+      Blog Category | {{category | capitalize}}
+    </h1>
+  </div>
+</section>
+	{% for post in page.items reversed %}
+	    {% include blog-post.html %}
+	{% endfor %}
+
+{% include show-more-posts.html %}

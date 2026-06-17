@@ -1,0 +1,138 @@
+---
+layout: page-full
+---
+
+<h2>Basic Continuous Slide</h2>
+<pre class="html">
+    &lt;div class="accolades-container fadeIn active"&gt;
+        &lt;div class="accolades"&gt;
+            &lt;img src="" alt=""&gt;
+            &lt;img src="" alt=""&gt;
+            &lt;img src="" alt=""&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+</pre>
+
+<pre class="script">
+    &lt;script&gt;
+    document.querySelector('.accolades-container .accolades')
+    .innerHTML = document.querySelector('.accolades-container .accolades')
+    .innerHTML + document.querySelector('.accolades-container .accolades').innerHTML;
+    &lt;/script&gt;
+</pre>
+
+<pre class="css">
+    &lt;style&gt;
+    .accolades-container {
+        overflow: hidden;
+        margin-left:-5vw;
+        width:72vw;
+        .accolades {
+            padding-top: 8vw;
+            width: 415vw;
+            animation: badgeScroll 190s linear infinite;
+            display: flex;
+            align-items: center;
+            img {
+                height:auto;
+                width:9vw;
+                margin: 0 1.5vw;
+                width:5vw;
+            }
+        }
+    }
+    .accolades-container .accolades:hover {animation-play-state: paused;}
+        @keyframes badgeScroll {
+        0% {margin-left: 0vw;}
+        100% {margin-left: -135vw;}
+        }
+    &lt;/style&gt;
+</pre>
+<br /><br /><br />
+<h2>For Glide.js</h2>
+
+<a href="https://glidejs.com/" target="_blank" rel="noopener"
+  >Glide.js Guide Here</a
+>
+<br /><br /><br /><br /><br /><br />
+<h2>For Slick Glider</h2>
+<a href="http://kenwheeler.github.io/slick/" target="_blank" rel="noopener"
+  >Slick Guide Here</a
+>
+
+<h3>Add links to stylesheets in the footer of the glider pages layout</h3>
+<pre class="script">
+&lt;link rel="stylesheet" type="text/css" href="/assets/slick/slick.css"&gt;
+&lt;link rel="stylesheet" type="text/css" href="/assets/slick/slick-theme.css"&gt;
+</pre>
+<h3>Incorporating the glider with lazyload feature</h3>
+<p>
+  Add the `lazyload` class to a div a few above where the glider is. Then add
+  `data-script="/assets/js/slick-settings.js"`inline of the same div.
+</p>
+
+<p>Make any glider setting changes in /assets/js/slick-settings.js</p>
+
+<h3>Continuous glider</h3>
+
+<pre class="script">
+    &lt;script&gt;
+        jQuery(document).ready(function ($) {
+        $('.glider-class').slick({
+            speed: 9000,
+            autoplay: true,
+            autoplaySpeed: 0,
+            cssEase: 'linear',
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            variableWidth: true,
+            });
+        });
+    &lt;/script&gt;
+</pre>
+
+<h3>Varying widths</h3>
+
+<pre class="script">
+    &lt;script&gt;
+        $(document).ready(function () {
+        $('.glider-class').slick({
+            autoplay: false,
+            centerMode: false,
+            speed: 400,
+            variableWidth: true,
+            infinite: true,
+            useTransform: false,
+            });
+        });
+    &lt;/script&gt;
+</pre>
+
+<h3>Glider Specific Settings</h3>
+<p>Adding images as the Nex/Previous Arrows</p>
+
+<pre class="script">
+    prevArrow:"&lt;img class='a-left control-c prev slick-prev section-three' src='/assets/images/left-arrow.svg' alt='left arrow'&gt;",
+    nextArrow:"&lt;img class='a-right control-c next slick-next section-three' src='/assets/images/right-arrow.svg' alt='right arrow'&gt;",
+</pre>
+
+<style>
+  pre.html {
+    background-color: #e9f5db;
+    padding: 2vw;
+    border-radius: 20px;
+  }
+
+  pre.script {
+    background-color: #cfe1b9;
+    padding: 2vw;
+    border-radius: 20px;
+    overflow:scroll;
+  }
+
+  pre.css {
+    background-color: #b5c99a;
+    padding: 2vw;
+    border-radius: 20px;
+  }
+</style>

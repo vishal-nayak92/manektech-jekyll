@@ -1,0 +1,106 @@
+<header id="sticky-header">
+  <div class="top-bar">
+    <a href="tel:+1-"></a>
+  </div>
+  <nav class="desktop-nav">
+    <a href="/" aria-label="homepage">
+      <img class="logo" src="/assets/images/" alt="">
+    </a>
+    <div class="links">
+      {% for link in site.data.desktop-menu.desktopmenu %}
+        {% if link.submenu[0] and link.url == nil %}
+          <div class="dropdown-container" onclick>
+            <p>{{ link.pagename }}</p>
+            <div class="dropdown {% if link.megamenu %}{{ link.megamenu }}{% endif %}">
+              <div class="dropdown-inner-container">
+                {% for submenulink in link.submenu %}
+                  {% if submenulink.slideout[0] %}
+                    <div class="link-list-hover" onclick="showMega(this)">
+                      {% if submenulink.url %}
+                        <a class="title-nav" href="{{ submenulink.url }}">{{ submenulink.pagename }}</a>
+                      {% else %}
+                        <p class="title-nav">{{ submenulink.pagename }}</p>
+                      {% endif %}
+                      <div class="linklist">
+                        {% for slideoutlink in submenulink.slideout %}
+                          {% if slideoutlink.slideoutTwo %}
+                            <div class="dropdown-container third" onclick>
+                                <a href="{{ slideoutlink.url }}">{{ slideoutlink.pagename }}</a>
+                                <div class="dropdown">
+                                  {% for slideoutlinkTwo in slideoutlink.slideoutTwo %}
+                                    <a href="{{ slideoutlinkTwo.url }}">{{ slideoutlinkTwo.pagename }}</a>
+                                  {% endfor %}
+                                </div>
+                              </div>
+                          {% else %}
+                          <a href="{{ slideoutlink.url }}">{{ slideoutlink.pagename }}</a>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% else %}
+                    {% if submenulink.url %}
+                      <a href="{{ submenulink.url }}">{{ submenulink.pagename }}</a>						
+                    {% else %}
+                      <p>{{ submenulink.pagename }}</p>
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% elsif link.submenu[0] %}
+          <div class="dropdown-container" onclick>
+            <a href="{{ link.url }}">{{ link.pagename }}</a>
+            <div class="dropdown">
+              {% for submenulink in link.submenu %}
+              {% if submenulink.slideout[0] %}
+                <div class="link-list-hover" onclick="showMega(this)">
+                  {% if submenulink.url %}
+                    <a class="title-nav" href="{{ submenulink.url }}">{{ submenulink.pagename }}</a>
+                  {% else %}
+                    <p class="title-nav">{{ submenulink.pagename }}</p>
+                  {% endif %}
+                  <div class="linklist">
+                    {% for slideoutlink in submenulink.slideout %}
+                      <a href="{{ slideoutlink.url }}">{{ slideoutlink.pagename }}</a>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% else %}
+                {% if submenulink.url %}
+                  <a href="{{ submenulink.url }}">{{ submenulink.pagename }}</a>						
+                {% else %}
+                  <p>{{ submenulink.pagename }}</p>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            </div>
+          </div>
+        {% else %}
+          <a href="{{ link.url }}" {% if link.blank or (link.url contains 'http' and (link.url contains site.url)) == false) %}target="_blank" rel="noopener"{% endif %}>{{ link.pagename }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </nav>
+</header>
+
+
+<!-- 
+<script>
+  var megaMenus = document.querySelectorAll(
+    ".dropdown.practice-areas .linklist"
+  );
+
+  console.log(megaMenus);
+
+  function showMega(e) {
+    for (var i = 0; i < megaMenus.length; i++) {
+      if (megaMenus[i] == e.querySelector(".linklist")) {
+        megaMenus[i].style.display = "block";
+      } else {
+        megaMenus[i].style.display = "none";
+      }
+    }
+  }
+</script> -->

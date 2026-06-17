@@ -1,0 +1,17 @@
+{% assign today_date = 'now' | date: "%Y-%m-%d" %} {% assign post_date =
+post.date | date: "%Y-%m-%d" %} {% if post_date <= today_date %}
+<article>
+  <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+  <div class="post-meta">
+    <p>{{ post.date | date: "%B %d, %Y" }}</p> <span>|</span>
+    {% assign category_links = "" | split: "" %}
+    {% for category in post.categories %}
+    {% capture link %}<a href="/blog/category/{{ category | slugify }}/">{{ category }}</a>{% endcapture %}
+    {% assign category_links = category_links | push: link %}
+    {% endfor %}
+    {{ category_links | join: ',&nbsp;' }}
+  </div>
+  <p>{{ post.content | markdownify | strip_html | truncatewords: 50 }}</p>
+  <a class="button" href="{{ post.url }}">Continue Reading</a>
+</article>
+{% endif %}

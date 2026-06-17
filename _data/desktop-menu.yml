@@ -1,0 +1,31 @@
+desktopmenu:
+  - pagename: Home
+    url: /
+
+  - pagename: About
+    url: /about/
+
+  - pagename: References
+    url: /references/
+    submenu:
+      - pagename: Dropdown
+        url: /
+        slideout:
+          - pagename: Slideout Menu
+            url: /
+          - pagename: Slideout Menu
+            url: /
+            slideoutTwo:
+              - pagename: Slideout Menu
+                url: /
+              - pagename: Slideout Menu
+                url: /
+      - pagename: Dropdown
+        url: /
+
+  - pagename: Blog
+    url: /blog/
+
+  - pagename: Contact
+    url: /contact/
+    class: button

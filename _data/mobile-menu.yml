@@ -1,0 +1,24 @@
+mobilemenu:
+
+  - pagename: Home
+    url: /
+
+  - pagename: About
+    url: /about/
+    submenu:
+      - pagename: Page 1
+        url: /
+      - pagename: Page 2
+        url: /
+        submenu:
+          - pagename: Submenu Page 1
+            url: /
+          - pagename: Submenu Page 2
+            url: /
+
+  - pagename: Blog
+    url: /blog/
+
+  - pagename: Contact
+    url: /contact/
+  

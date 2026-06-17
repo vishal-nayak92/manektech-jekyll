@@ -1,0 +1,24 @@
+
+{% if page.titlebarImage %}
+	<picture>
+		<source media="(max-width: 800px)" srcset="{{ page.titlebarImage-m }}">
+		<img src="{{ page.titlebarImage }}" alt="{{ page.titlebarImageAlt }}" class="parallaxbg" data-speed="-.1">
+	</picture>
+	{% else %}
+	<picture>
+		<source media="(max-width: 800px)" srcset="/assets/images/titlebar-m.jpg">
+		<img src="/assets/images/titlebar.jpg" alt="" class="parallaxbg" data-speed="-.1">
+	</picture>
+{% endif %}
+
+{% if page.titlebar != null %}
+		<div class="title fadeIn active">{{ page.titlebar.headline | markdownify }}</div>
+	{% unless page.mainClass == "disclaimer" %}
+		<p class="fadeIn active" style="animation-delay: 0.1s">{{ page.titlebar.text }}</p>
+	{% endunless %}
+{% elsif page.collection == "blogposts" or page.is_category %}
+	<p class="title fadeIn active">Blog</p>
+	<p class="fadeIn active" style="animation-delay: 0.1s"></p>
+{% else %}
+	<p class="title fadeIn active">{{ page.title }}</p>
+{% endif %}

@@ -1,0 +1,43 @@
+---
+layout: null
+permalink: /.htaccess
+---
+
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+#THIS REDIRECTS /index.html to just / UNCOMMENT AFTER SITE LAUNCH
+#RewriteEngine On
+#RewriteRule ^index\.html$ / [R=301,L]
+#RewriteRule ^(.*)/index\.html$ /$1/ [R=301,L]
+
+#<filesMatch ".(css|js|jpg|jpeg|png|gif|ico|svg|ttf|otf|woff|woff2|webp|mp4)$">
+#  Header set Cache-Control "max-age=31536000, public"
+#</filesMatch>
+
+#{% if jekyll.environment == "preview" %}
+#This Forces preview HTTPS version of the site Uncomment if needed after launch
+#RewriteEngine On
+#RewriteCond %{HTTPS} off [OR]
+#RewriteCond %{HTTP_HOST} !^preview.DOMAIN.com$ [NC]
+#RewriteRule ^(.*)$ https://preview.DOMAIN.com/$1 [L,R=301]
+#{% else %}
+#This Forces www HTTPS version of the site Uncomment if needed after launch
+#RewriteEngine On
+#RewriteCond %{HTTPS} off [OR]
+#RewriteCond %{HTTP_HOST} !^www.DOMAIN.com$ [NC]
+#RewriteRule ^(.*)$ https://www.DOMAIN.com/$1 [L,R=301]
+
+#This Forces nonWWW HTTPS version of site. Uncomment if needed after launch
+#RewriteEngine on
+#RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+#RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+#RewriteCond %{HTTPS} !on
+#RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+#{% endif %}
+
+#This rewrites file extension. If needed, might have to adjust. This will change all .shtml urls to .html
+#RewriteEngine On
+#RewriteCond %{REQUEST_URI} .shtml$
+#RewriteRule ^(.*).shtml$ /$1.html [R=301,L]

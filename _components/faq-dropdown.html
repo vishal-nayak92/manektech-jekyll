@@ -1,0 +1,126 @@
+---
+layout: page-full
+---
+
+
+<div class="faq-box" onclick="openAnswer(this)">
+    <p class="subheader question">Question Text Here</p>
+        <div class="answer">
+            <p>Answer Text Here</p>
+        </div>
+</div>
+
+    <script async>
+        function openAnswer(e) {
+            e.classList.add("active");
+            e.setAttribute("onclick", "closeAnswer(this)")
+        }
+        function closeAnswer(e) {
+            e.classList.remove("active");
+            e.setAttribute("onclick", "openAnswer(this)")
+        }
+    </script>
+
+
+
+<pre class="html">
+<code>
+    &lt;div class="faq-box" onclick="openAnswer(this)"&gt;
+        &lt;p class="subheader question"&gt;Question Text Here&lt;/p&gt;
+            &lt;div class="answer"&gt;
+                &lt;p&gt;Answer Text Here&lt;/p&gt;
+            &lt;/div&gt;
+    &lt;/div&gt;
+</code>
+</pre>
+
+<pre class="script">
+<code>
+    &lt;script async&gt;
+        function openAnswer(e) {
+            e.classList.add("active");
+            e.setAttribute("onclick", "closeAnswer(this)")
+        }
+        function closeAnswer(e) {
+            e.classList.remove("active");
+            e.setAttribute("onclick", "openAnswer(this)")
+        }
+    &lt;/script&gt;
+</code>
+</pre>
+
+<pre class="css">
+    <code>
+        /****************
+        FAQ BOXES
+        ****************/
+        .faq-box{border-top:2px solid #cccccc;border-bottom: 2px solid #cccccc;overflow:hidden;background-color:#fff;position:
+        relative;
+        p{font-family:'';margin:1.4vw 0;}
+        .question{font-size:1.4vw;font-weight:600;cursor: pointer;padding:1vw 0;}
+        .answer{display:none;transition: .5s;}
+        }
+        .faq-box.active{.answer{display:block;padding-bottom:3vw;p{font-size:1.07vw;}}}
+        .faq-box .question::after {content:'+';font-size:1.2vw;padding-left:1vw;}
+        .faq-box.active .question::after {content:'-';font-size:1.2vw;padding-left:1vw;}
+    </code>
+</pre>
+
+<style>
+    pre.html {
+        background-color: #e9f5db;
+        padding: 2vw;
+        border-radius:20px;
+    }
+
+    pre.script {
+        background-color: #cfe1b9;
+        padding: 2vw;
+        border-radius:20px;
+        overflow:scroll;
+    }
+
+    pre.css {
+        background-color: #b5c99a;
+        padding: 2vw;
+        border-radius:20px;
+    }
+
+    .faq-box {
+        border-top: 2px solid #cccccc;
+        border-bottom: 2px solid #cccccc;
+        overflow: hidden;
+        background-color: #fff;
+        position:
+            relative;
+    }
+
+    .faq-box .question {
+        font-size: 1.4vw;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 1vw 0;
+    }
+
+    .faq-box .answer {
+        display: none;
+        transition: .5s;
+    }
+
+    .faq-box.active .answer {
+        display: block;
+        padding-bottom: 3vw;
+    }
+
+    .faq-box .question::after {
+        content: '+';
+        font-size: 1.2vw;
+        padding-left: 1vw;
+    }
+
+    .faq-box.active .question::after {
+        content: '-';
+        font-size: 1.2vw;
+        padding-left: 1vw;
+    }
+</style>

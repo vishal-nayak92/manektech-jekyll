@@ -1,0 +1,6 @@
+{
+    "redirects": [
+      { "source": "/testpage/", "destination": "/othertestpage/", "permanent": true },
+      { "source": "/testpage2/", "destination": "/othertestpage2/", "permanent": true }
+    ]
+}

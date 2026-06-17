@@ -1,0 +1,28 @@
+{% if page.collection == "blogposts" %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{ site.url }}{{ page.url }}"
+    },
+    "headline": "{{ page.title }}",
+    "description": "{{ page.description }}",
+    "image": "{{ site.url }}/assets/images/social-share.jpg",
+    "author": {
+      "@type": "Organization",
+      "name": "Organization name"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Organization name",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ site.url }}/assets/images/social-share.jpg"
+      }
+    },
+    "datePublished": "{{ page.date }}"
+  }
+</script>
+{% endif %} {{ page.schema }}
