@@ -1,0 +1,113 @@
+@use "./variables" as *;
+
+footer{
+	background:$black;
+	.top {
+		padding:2vw 5vw;
+		display:flex;
+		a {
+			text-decoration: none;
+			color:$white;
+			transition: .3s;
+			font-size:.9vw;
+			display:block;
+			line-height:1.2;
+		}
+		p{font-size:.9vw;}
+		a:hover {color:$secondary-font-color}
+		svg{transition: all 0.3s ease-in-out;}
+		.footer-logo {width:20vw;height:auto;}
+		.socials {
+			padding-top:2vw;
+			display:flex;
+			align-items:center;
+			svg {
+				fill:$white;
+				height:1.4vw;
+				width:auto;
+				padding:0 .4vw;
+				transition:.3s;
+			}
+			.twitter svg{
+				height:1.1vw;
+			}
+			svg:hover {
+				fill:$secondary-color;
+			}
+		}
+	}
+	ul li {list-style-type: none;}
+	ul {padding-left:0;}
+	.copyright{
+		padding:1.5vw 3vw;
+		font-size:.9vw;
+		color:$white;
+		position:relative;
+		height:auto;
+		text-align:center;
+			img {
+				height:1.3vw;
+				width:auto;
+				padding:0 .2vw;
+				position:relative;
+				top:.2vw;}
+			a, p {
+				color:$white;
+				padding:0 .3vw;
+				font-size:.9vw;
+				display:inline-block;
+				margin:0;
+				transition: .3s;
+				text-decoration: underline;
+			}
+			a:hover{color:$secondary-font-color;}
+	}
+	@media(max-width:1279px){
+		ul li{line-height:1.2;padding-bottom:1vw;}
+		.top{
+			flex-direction:column;
+			padding:5vw 6vw 3vw;
+			text-align:center;
+			a, p {font-size:2.3vw;}
+			a{padding-bottom:1vw;}
+			.socials svg{height:auto;width:4.1vw;padding:0 3vw;}
+		}
+		.copyright {
+			font-size:2.3vw;padding:2.5vw 3vw;
+			a, p{font-size:2.3vw}
+			img {height: 2.3vw;width:auto;}
+		}
+	}
+	
+	
+	@media(max-width:768px){
+		ul li{line-height:1.2;padding-bottom:1vw;}
+		.top{
+			flex-direction: column;
+			text-align:center;
+			padding:9vw 6vw 3vw;
+			a, p{
+				font-size:3.73vw;
+				line-height:1.5;
+			}
+			a{padding-bottom:1vw;}
+			.socials{padding-top:3vw;
+				a svg{
+					padding:0 4vw;height:9vw;width:auto;
+				}
+			}
+		}
+		.copyright{
+			padding:4.5vw 3vw;
+			text-align: center;
+			line-height: 1.4;
+			height: auto;
+			font-size:3.7vw;
+			border-top:1px solid rgba(255, 255, 255, 0.594);
+			span{display:none;}
+			#year{display:inline;}
+			img{height:4vw;padding:0 1.3vw;}
+			a, p {font-size:3.7vw;padding:0 .8vw 3vw;line-height:1.2;display:block;}
+		}
+	}
+}

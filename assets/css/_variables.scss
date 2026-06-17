@@ -1,0 +1,31 @@
+@use "sass:string";
+
+$body-bg:#fff !default;
+
+/* Fonts settings */
+$heading-font: '', sans-serif;
+$primary-font: '', sans-serif;
+
+/* Colors */
+$primary-color: #000000;
+$secondary-color: #D9D9D9;
+$cta-color: #000000;
+
+/* font colors */
+$primary-font-color: #000000;
+$secondary-font-color: #203E52;
+$paragraph-color: #000000;
+$white: #ffffff;
+$black: #000000;
+$light-grey: #F6F7FB;
+$medium-grey:#5e5e5e;
+
+/* border colors */
+$border-color: #B4C5CE;
+$border-light-color: #D9D9D9;
+
+/* transition */
+$transition-animate: 0.3s;
+
+/* important */
+$i: string.unquote('!important');
